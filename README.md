@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Customer Complaint Sentiment Analysis
 
 Classifies a customer complaint as **Positive**, **Neutral** or **Negative** using TF-IDF + Logistic Regression.
@@ -145,3 +146,7 @@ sequenceDiagram
     M-->>API: sentiment + probabilities
     API-->>U: {"sentiment": "Negative", "confidence": 0.93}
 ```
+=======
+# Customer-Complaint-Sentiment-Analyzer
+Enter a customer complaint to see whether its sentiment is positive, neutral, or negative.
+>>>>>>> 114aabd118e7e7c739f3383efbb5f0650218aae3
