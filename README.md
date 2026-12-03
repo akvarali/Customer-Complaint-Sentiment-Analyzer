@@ -34,6 +34,9 @@ uvicorn api:app --reload      # then open http://127.0.0.1:8000/docs
 streamlit run app.py          # open the local URL shown in the terminal
 ```
 
+The Streamlit prediction shows sentiment and model confidence on one compact line,
+with a confidence bar underneath and reduced page padding to fit laptop screens.
+
 ## How the Model Works
 
 A machine learning model cannot read text, it only understands numbers. So the work is split into two parts:

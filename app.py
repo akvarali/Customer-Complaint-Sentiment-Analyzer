@@ -10,6 +10,15 @@ def get_model():
 
 st.set_page_config(page_title="Complaint Sentiment Analyzer", page_icon="💬")
 
+st.html("""
+    <style>
+        .stMainBlockContainer {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+    </style>
+""")
+
 st.title("Customer Complaint Sentiment Analyzer")
 st.write("Enter a customer complaint to see whether its sentiment is positive, neutral, or negative.")
 
@@ -30,5 +39,8 @@ if submitted:
         model, vectorizer = get_model()
         sentiment, confidence = predict_sentiment(complaint, model, vectorizer)
         st.subheader("Prediction")
-        st.metric("Sentiment", str(sentiment).title())
-        st.progress(float(confidence), text=f"Model confidence: {confidence:.1%}")
+        st.markdown(
+            f"**Sentiment:** {str(sentiment).title()} &nbsp; | &nbsp; "
+            f"**Model confidence:** {confidence:.1%}"
+        )
+        st.progress(float(confidence))
