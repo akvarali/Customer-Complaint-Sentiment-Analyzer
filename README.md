@@ -37,6 +37,38 @@ streamlit run app.py          # open the local URL shown in the terminal
 The Streamlit prediction shows sentiment and model confidence on one compact line,
 with a confidence bar underneath and reduced page padding to fit laptop screens.
 
+### Bulk CSV analysis
+
+Open the **Bulk CSV analysis** tab for format guidance, Do's and Don'ts, and a
+downloadable sample CSV. Upload a comma-separated **CSV UTF-8** file with a
+lowercase `complaint` header, one English complaint per row:
+
+```csv
+complaint_id,complaint
+1,"My order arrived late, and I am disappointed."
+2,"Thank you for resolving my issue quickly."
+```
+
+- Maximum upload: **1,000 data rows**, **5 MB**, **2,000 characters per complaint**.
+- Extra columns and original row order are preserved. Blank or overlong complaints
+  remain in the results as skipped, with a reason; empty file lines are ignored.
+- Empty or duplicate headers, inconsistent field counts, invalid CSV, and missing
+  `complaint` headers produce an error before analysis.
+- Do not upload `.xlsx` files or rename them to `.csv`. Export as CSV UTF-8.
+  Spreadsheet export handles quoting for commas, line breaks, and double quotes.
+- Remove unnecessary personal or confidential information before uploading.
+- Click **Analyze CSV** to see a results table and sentiment counts, then
+  **Download results CSV** to save the original columns plus `predicted_sentiment`,
+  `model_confidence` (percentage), and `analysis_status`. These output column names
+  are reserved and must not already exist in the uploaded file.
+- Confidence is the model's estimated probability, not a guarantee of correctness.
+
+Run the focused batch-processing and UI tests with:
+
+```powershell
+python -B -m unittest discover -s tests -v
+```
+
 ## How the Model Works
 
 A machine learning model cannot read text, it only understands numbers. So the work is split into two parts:

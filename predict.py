@@ -14,11 +14,16 @@ def load_model():
     return model, vectorizer
 
 
+def predict_sentiments(texts, model, vectorizer):
+    text_vec = vectorizer.transform(texts)
+    sentiments = model.predict(text_vec)
+    confidences = model.predict_proba(text_vec).max(axis=1)
+    return sentiments, confidences
+
+
 def predict_sentiment(text, model, vectorizer):
-    text_vec = vectorizer.transform([text])
-    sentiment = model.predict(text_vec)[0]
-    confidence = model.predict_proba(text_vec).max()
-    return sentiment, confidence
+    sentiments, confidences = predict_sentiments([text], model, vectorizer)
+    return sentiments[0], confidences[0]
 
 
 def main():
