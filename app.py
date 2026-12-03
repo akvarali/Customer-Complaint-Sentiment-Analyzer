@@ -16,11 +16,18 @@ st.html("""
             padding-top: 2rem;
             padding-bottom: 2rem;
         }
+        .stMainBlockContainer h1 {
+            text-align: center;
+        }
     </style>
 """)
 
-st.title("Customer Complaint Sentiment Analyzer")
-st.write("Enter a customer complaint to see whether its sentiment is positive, neutral, or negative.")
+st.title("Customer Sentiment Analyzer")
+st.html(
+    '<p style="text-align: center;">'
+    "Enter a customer complaint to see whether its positive, neutral, or negative."
+    "</p>"
+)
 
 with st.form("sentiment_form"):
     complaint = st.text_area(
